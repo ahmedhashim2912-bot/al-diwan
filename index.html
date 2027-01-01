@@ -375,24 +375,39 @@
 
         function formatRichText(text) {
             if (!text) return '';
-            const safe = escapeHtml(text.trim());
-            const withBold = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-            return withBold
-                .split(/\n+/)
-                .map(p => p.trim())
-                .filter(Boolean)
-                .map(p => `<p>${p}</p>`)
-                .join('');
+            const lines = text.replace(/\r\n/g, '\n').split('\n');
+            let html = '';
+            for (let rawLine of lines) {
+                const line = rawLine.trim();
+                if (!line || /^---+$/.test(line)) continue;
+                if (/^#{2,3}\s+/.test(line)) {
+                    const headingText = escapeHtml(line.replace(/^#{2,3}\s+/, '').replace(/\*\*/g, '').trim());
+                    html += `<h2>${headingText}</h2>`;
+                } else {
+                    const safe = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                    html += `<p>${safe}</p>`;
+                }
+            }
+            return html;
         }
 
-        function detectCategoryAndArtwork(fullText) {
-            if (/اقتصاد|تجارة|بنك|عملة|ديون|نفط|غاز|طاقة|ممر|مضيق|موانئ/.test(fullText)) {
-                return { category: 'اقتصاد سياسي', artworkType: /بحر|ممر|مضيق|موانئ/.test(fullText) ? 'maritime' : 'finance' };
-            }
-            if (/معادن|تكنولوجيا|ذكاء|سلاسل إمداد|رقائق/.test(fullText)) {
-                return { category: 'دروس استراتيجية', artworkType: 'minerals' };
-            }
-            return { category: 'تحليلات دولية', artworkType: 'diplomacy' };
+        function mapCategoryToArtwork(category, fullText) {
+            if (category === 'اقتصاد سياسي') return /بحر|ممر|مضيق|موانئ/.test(fullText) ? 'maritime' : 'finance';
+            if (category === 'المرآة التاريخية') return 'maritime';
+            if (category === 'دروس استراتيجية') return 'minerals';
+            return 'diplomacy';
+        }
+
+        function normalizeCategory(rawCat, fullText) {
+            const c = (rawCat || '').trim();
+            if (c.includes('اقتصاد')) return 'اقتصاد سياسي';
+            if (c.includes('مرآة') || c.includes('تاريخ')) return 'المرآة التاريخية';
+            if (c.includes('دروس') || c.includes('استراتيج')) return 'دروس استراتيجية';
+            if (c.includes('دولي') || c.includes('تحليل')) return 'تحليلات دولية';
+
+            if (/اقتصاد|تجارة|بنك|عملة|ديون|نفط|غاز|طاقة|ممر|مضيق|موانئ/.test(fullText)) return 'اقتصاد سياسي';
+            if (/معادن|تكنولوجيا|ذكاء|سلاسل إمداد|رقائق/.test(fullText)) return 'دروس استراتيجية';
+            return 'تحليلات دولية';
         }
 
         function formatSheetDate(rawDate) {
@@ -414,74 +429,97 @@
             let text = (rawDraft || '').replace(/\r\n/g, '\n').trim();
             text = text.replace(/^محرر الديوان\s*:?\s*/i, '').trim();
 
-            const markers = [
-                { key: 'contemporary', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:أولاً\s*:?\s*)?(?:تفكيك\s+)?الحدث(?:\s+المعاصر)?\s*:?(?:\*\*)?\s*(?:\n|$)/ },
-                { key: 'analysis', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:ثانياً\s*:?\s*)?(?:التحليل السياسي|ما وراء الستار[^:\n]*)\s*:?(?:\*\*)?\s*(?:\n|$)/ },
-                { key: 'historicalMirror', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:ثالثاً\s*:?\s*)?المرآة التاريخية[^:\n]*\s*:?(?:\*\*)?\s*(?:\n|$)/ },
-                { key: 'strategicLesson', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:رابعاً\s*:?\s*)?الدرس الاستراتيجي\s*:?(?:\*\*)?\s*(?:\n|$)/ },
-                { key: 'verification', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?بطاقة التحقق الأكاديمي[^:\n]*\s*:?(?:\*\*)?\s*(?:\n|$)/ }
-            ];
+            // 1. Extract "الباب: ..." if present at the top
+            let explicitCategory = '';
+            const catMatch = text.match(/^\s*(?:#+\s*)?(?:\*\*)?الباب\s*:\s*([^\n*]+)(?:\*\*)?\s*\n+/);
+            if (catMatch) {
+                explicitCategory = catMatch[1].trim();
+                text = text.slice(catMatch[0].length).trim();
+            }
 
-            const found = [];
-            markers.forEach(m => {
-                const match = text.match(m.regex);
-                if (match) {
-                    found.push({
-                        key: m.key,
-                        index: match.index,
-                        end: match.index + match[0].length
-                    });
-                }
-            });
-            found.sort((a, b) => a.index - b.index);
+            // 2. Extract Verification Card if present
+            let verificationCard = [];
+            const verRegex = /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?بطاقة التحقق الأكاديمي[^:\n]*\s*:?(?:\*\*)?\s*(?:\n|$)/;
+            const verMatch = text.match(verRegex);
+            if (verMatch) {
+                const verBody = text.slice(verMatch.index + verMatch[0].length).replace(/\n?---+\n?/g, '\n').trim();
+                verificationCard = verBody
+                    .split('\n')
+                    .map(l => cleanMarkdownLine(l))
+                    .filter(Boolean);
+                text = text.slice(0, verMatch.index).trim();
+            }
 
-            let title = '';
+            // 3. Extract Title and Body
+            const nonEmptyLines = text.split('\n').filter(l => l.trim() && !/^---+$/.test(l.trim()));
+            let title = cleanMarkdownLine((nonEmptyLines[0] || 'تحليل جديد من الديوان').replace(/^العنوان\s*:\s*/, ''));
+            let bodyText = '';
+            const firstLineIdx = text.indexOf(nonEmptyLines[0] || '');
+            if (firstLineIdx !== -1 && nonEmptyLines[0]) {
+                bodyText = text.slice(firstLineIdx + nonEmptyLines[0].length).trim();
+            } else {
+                bodyText = text;
+            }
+
+            // 4. Support dynamic ## headings OR legacy 4-part structure
             const sections = {
                 contemporary: '',
                 analysis: '',
                 historicalMirror: '',
                 strategicLesson: '',
-                rawFallback: ''
+                dynamicBody: ''
             };
-            let verificationCard = [];
 
-            if (found.length > 0) {
-                title = cleanMarkdownLine(text.slice(0, found[0].index).split('\n').filter(l => l.trim() && !/^---+$/.test(l.trim()))[0] || '');
-                for (let i = 0; i < found.length; i++) {
-                    const current = found[i];
-                    const nextStart = i + 1 < found.length ? found[i + 1].index : text.length;
-                    const body = text.slice(current.end, nextStart).replace(/\n?---+\n?/g, '\n').trim();
-                    if (current.key === 'verification') {
-                        verificationCard = body
-                            .split('\n')
-                            .map(l => cleanMarkdownLine(l))
-                            .filter(Boolean);
-                    } else {
-                        sections[current.key] = body;
-                    }
-                }
+            if (/^#{2,3}\s+/m.test(bodyText)) {
+                sections.dynamicBody = bodyText;
             } else {
-                const lines = text.split('\n').filter(l => l.trim());
-                title = cleanMarkdownLine(lines[0] || 'تحليل جديد من الديوان');
-                sections.rawFallback = lines.slice(1).join('\n').trim() || text;
+                const markers = [
+                    { key: 'contemporary', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:أولاً\s*:?\s*)?(?:تفكيك\s+)?الحدث(?:\s+المعاصر)?\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                    { key: 'analysis', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:ثانياً\s*:?\s*)?(?:التحليل السياسي|ما وراء الستار[^:\n]*)\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                    { key: 'historicalMirror', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:ثالثاً\s*:?\s*)?المرآة التاريخية[^:\n]*\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                    { key: 'strategicLesson', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:رابعاً\s*:?\s*)?الدرس الاستراتيجي\s*:?(?:\*\*)?\s*(?:\n|$)/ }
+                ];
+                const found = [];
+                markers.forEach(m => {
+                    const match = bodyText.match(m.regex);
+                    if (match) {
+                        found.push({ key: m.key, index: match.index, end: match.index + match[0].length });
+                    }
+                });
+                found.sort((a, b) => a.index - b.index);
+
+                if (found.length > 0) {
+                    for (let i = 0; i < found.length; i++) {
+                        const current = found[i];
+                        const nextStart = i + 1 < found.length ? found[i + 1].index : bodyText.length;
+                        sections[current.key] = bodyText.slice(current.end, nextStart).replace(/\n?---+\n?/g, '\n').trim();
+                    }
+                } else {
+                    sections.dynamicBody = bodyText;
+                }
             }
 
-            if (!title) title = 'تحليل جديد من الديوان';
-
+            // 5. Extract Historical Parallel & Executive Summary
             let historicalParallel = 'قراءة تاريخية مقارنة';
-            const parallelLine = verificationCard.find(l => l.includes('الحدث التاريخي'));
+            const parallelLine = verificationCard.find(l => l.includes('النظير التاريخي') || l.includes('الحدث التاريخي'));
             if (parallelLine && parallelLine.includes(':')) {
                 historicalParallel = parallelLine.split(':').slice(1).join(':').trim() || historicalParallel;
             }
 
-            const baseSummarySource = (sections.contemporary || sections.rawFallback || text).replace(/\*\*/g, '').replace(/\n+/g, ' ').trim();
-            const executiveSummary = baseSummarySource.length > 210
-                ? baseSummarySource.slice(0, 210).replace(/\s+\S*$/, '') + '...'
-                : baseSummarySource;
+            const firstParagraph = (sections.contemporary || sections.dynamicBody || bodyText)
+                .split('\n')
+                .map(l => l.trim())
+                .find(l => l && !/^#{1,3}\s+/.test(l) && !/^---+$/.test(l)) || title;
 
-            const wordCount = text.split(/\s+/).filter(Boolean).length;
-            const readMinutes = Math.max(3, Math.ceil(wordCount / 180));
-            const { category, artworkType } = detectCategoryAndArtwork(title + ' ' + text);
+            const cleanSummary = firstParagraph.replace(/\*\*/g, '').trim();
+            const executiveSummary = cleanSummary.length > 210
+                ? cleanSummary.slice(0, 210).replace(/\s+\S*$/, '') + '...'
+                : cleanSummary;
+
+            const wordCount = (title + ' ' + bodyText).split(/\s+/).filter(Boolean).length;
+            const readMinutes = Math.max(2, Math.ceil(wordCount / 180));
+            const category = normalizeCategory(explicitCategory, title + ' ' + bodyText);
+            const artworkType = mapCategoryToArtwork(category, title + ' ' + bodyText);
 
             return {
                 id: `diwan-sheet-${rowIndex}`,
@@ -572,7 +610,7 @@
                         <circle cx="132" cy="138" r="4" fill="#B08D57"/>
                         <circle cx="200" cy="130" r="5" fill="#7A1F2B" stroke="#FAF8F5" stroke-width="1.5"/>
                         <circle cx="288" cy="108" r="4" fill="#B08D57"/>
-                        <text x="200" y="236" text-anchor="middle" fill="#B08D57" font-family="Amiri, serif" font-size="13" opacity="0.85">خرائط الملاحة والتجارة المقارنة</text>
+                        <text x="200" y="236" text-anchor="middle" fill="#B08D57" font-family="Amiri, serif" font-size="13" opacity="0.85">المرآة التاريخية المقارنة</text>
                     </svg>`,
                 diplomacy: `
                     <svg viewBox="0 0 400 260" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
@@ -595,7 +633,7 @@
                         <line x1="200" y1="45" x2="200" y2="205" stroke="#B08D57" stroke-opacity="0.35"/>
                         <line x1="130" y1="85" x2="270" y2="165" stroke="#B08D57" stroke-opacity="0.35"/>
                         <line x1="270" y1="85" x2="130" y2="165" stroke="#B08D57" stroke-opacity="0.35"/>
-                        <text x="200" y="236" text-anchor="middle" fill="#B08D57" font-family="Amiri, serif" font-size="13" opacity="0.85">شبكات الموارد وسلاسل القيمة</text>
+                        <text x="200" y="236" text-anchor="middle" fill="#B08D57" font-family="Amiri, serif" font-size="13" opacity="0.85">قواعد ودروس استراتيجية</text>
                     </svg>`,
                 finance: `
                     <svg viewBox="0 0 400 260" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
@@ -605,7 +643,7 @@
                         <polyline points="80,185 140,172 195,145 250,152 325,115" fill="none" stroke="#7A1F2B" stroke-width="1.8" stroke-dasharray="4 3"/>
                         <circle cx="240" cy="105" r="4.5" fill="#FAF8F5"/>
                         <circle cx="325" cy="75" r="4.5" fill="#B08D57"/>
-                        <text x="200" y="236" text-anchor="middle" fill="#B08D57" font-family="Amiri, serif" font-size="13" opacity="0.85">التاريخ المالي والنقدي</text>
+                        <text x="200" y="236" text-anchor="middle" fill="#B08D57" font-family="Amiri, serif" font-size="13" opacity="0.85">الاقتصاد السياسي والأسواق</text>
                     </svg>`
             };
             return `<div class="${heightClass} w-full overflow-hidden bg-[#1E1C1A] relative">${motifs[type] || motifs.diplomacy}</div>`;
@@ -779,8 +817,8 @@
             if (!art) return renderHomeView();
             const related = ARTICLES.filter(a => a.id !== art.id).slice(0, 3);
 
-            const bodyHtml = art.sections.rawFallback
-                ? formatRichText(art.sections.rawFallback)
+            const bodyHtml = art.sections.dynamicBody
+                ? formatRichText(art.sections.dynamicBody)
                 : `
                     ${art.sections.contemporary ? `<h2>أولاً: تفكيك الحدث المعاصر</h2>${formatRichText(art.sections.contemporary)}` : ''}
                     ${art.sections.analysis ? `<h2>ثانياً: ما وراء الستار — المصالح وموازين القوى</h2>${formatRichText(art.sections.analysis)}` : ''}
