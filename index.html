@@ -38,7 +38,6 @@
     </script>
 
     <style>
-        /* Editorial Theme Variables (Light & Dark Reading Mode) */
         :root {
             --bg-main: #FAF8F5;
             --bg-card: #FFFFFF;
@@ -79,14 +78,12 @@
         .text-editorial-brass { color: var(--accent-brass); }
         .border-editorial { border-color: var(--border-color); }
 
-        /* Classic Press Double Rule */
         .double-rule {
             border-top: 2px solid var(--text-primary);
             border-bottom: 1px solid var(--text-primary);
             height: 5px;
         }
 
-        /* Article Dynamic Font Scaling */
         .article-prose {
             font-size: calc(1.075rem * var(--article-font-scale));
             line-height: 2;
@@ -107,7 +104,6 @@
             opacity: 0.93;
         }
 
-        /* Smooth fade-in for view transitions */
         .fade-in {
             animation: fadeIn 0.3s ease-out forwards;
         }
@@ -116,7 +112,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Subtle card hover */
         .editorial-card {
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
@@ -132,27 +127,21 @@
     <!-- ==================== TOP UTILITY BAR ==================== -->
     <div class="border-b border-editorial bg-editorial-subtle text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-            <!-- Arabic Date & Editor-in-Chief -->
             <div class="flex items-center gap-3 text-editorial-secondary">
                 <span id="current-arabic-date" class="font-medium"></span>
                 <span class="hidden sm:inline opacity-40">|</span>
-                <button onclick="navigateTo('author')" class="hidden sm:inline font-semibold text-editorial-primary hover:text-editorial-burgundy transition">
-                    رئيس التحرير: د/ أحمد هاشم الفرجاني
-                </button>
+                <span class="hidden sm:inline">جريدة تحليلية مستقلة</span>
             </div>
 
-            <!-- Utility Controls -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <button onclick="navigateTo('about')" class="px-2.5 py-1 rounded border border-editorial bg-editorial-card text-editorial-primary hover:border-[#7A1F2B] transition font-medium">
                     الدستور التحريري
                 </button>
-                <!-- Font Size Controls -->
                 <div class="flex items-center border border-editorial rounded bg-editorial-card overflow-hidden" title="تغيير حجم خط القراءة">
                     <button onclick="adjustFontSize(0.08)" class="px-2 py-1 hover:bg-editorial-subtle text-editorial-primary font-bold transition" aria-label="تكبير الخط">A+</button>
                     <span class="w-px h-3.5 bg-editorial-subtle"></span>
                     <button onclick="adjustFontSize(-0.08)" class="px-2 py-1 hover:bg-editorial-subtle text-editorial-primary font-bold transition" aria-label="تصغير الخط">A-</button>
                 </div>
-                <!-- Dark Mode Toggle -->
                 <button id="theme-toggle-btn" onclick="toggleDarkMode()" class="px-2.5 py-1 rounded border border-editorial bg-editorial-card text-editorial-primary hover:border-[#B08D57] transition flex items-center gap-1.5" aria-label="تبديل وضع القراءة">
                     <span id="theme-icon">☽</span>
                     <span class="hidden sm:inline" id="theme-label">الوضع الليلي</span>
@@ -173,8 +162,8 @@
             <p class="font-serif text-base sm:text-lg text-editorial-secondary tracking-wide">
                 قراءة الحاضر بعدسة التاريخ
             </p>
-            <p class="text-xs text-editorial-brass font-medium mt-1.5 sm:hidden">
-                رئيس التحرير: د/ أحمد هاشم الفرجاني
+            <p class="mt-1.5 text-xs sm:text-sm font-medium text-editorial-burgundy">
+                رئيس التحرير: د. أحمد هاشم الفرجاني
             </p>
         </div>
     </header>
@@ -183,7 +172,6 @@
     <nav class="sticky top-0 z-40 bg-editorial-main/95 backdrop-blur border-y border-editorial shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-14 gap-4">
-                <!-- Desktop & Mobile Scrollable Nav Links -->
                 <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1">
                     <button onclick="navigateToCategory('الكل')" data-nav="home" class="nav-link whitespace-nowrap px-3 py-1.5 rounded text-sm font-semibold text-editorial-primary hover:text-editorial-burgundy transition">
                         الرئيسية
@@ -208,7 +196,6 @@
                     </button>
                 </div>
 
-                <!-- Search Toggle Button -->
                 <div class="flex items-center shrink-0">
                     <button onclick="toggleSearchBar()" class="p-2 rounded-lg border border-editorial bg-editorial-card text-editorial-primary hover:border-[#7A1F2B] transition" aria-label="بحث في الأرشيف">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -218,7 +205,6 @@
                 </div>
             </div>
 
-            <!-- Collapsible Live Search Bar -->
             <div id="search-container" class="hidden pb-3 pt-1">
                 <div class="relative max-w-2xl mx-auto">
                     <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="ابحث في مقالات الديوان، الأحداث المعاصرة، أو النظائر التاريخية..." class="w-full px-4 py-2.5 pr-10 rounded-lg border border-editorial bg-editorial-card text-editorial-primary text-sm focus:outline-none focus:border-[#7A1F2B]">
@@ -239,17 +225,15 @@
     <footer class="border-t border-editorial bg-editorial-subtle mt-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-editorial">
-                <!-- Brand -->
                 <div>
                     <h2 class="font-serif text-3xl font-bold text-editorial-primary mb-2">الديوان</h2>
                     <p class="text-sm text-editorial-secondary leading-relaxed mb-2">
-                        منصة صحفية وبحثية عربية مستقلة، تُعنى بتحليل التحولات السياسية والاقتصادية المعاصرة وربطها بالأنماط التاريخية الموثقة بمنهجية أكاديمية محايدة.
+                        منصة تحليلية مستقلة تسعى إلى قراءة الأحداث الراهنة في ضوء السياقات والتجارب التاريخية.
                     </p>
-                    <p class="text-xs font-semibold text-editorial-primary">
-                        رئيس التحرير: د/ أحمد هاشم الفرجاني
+                    <p class="text-xs font-semibold text-editorial-burgundy">
+                        رئيس التحرير: د. أحمد هاشم الفرجاني
                     </p>
                 </div>
-                <!-- Quick Links -->
                 <div>
                     <h3 class="text-sm font-bold text-editorial-primary mb-3">أقسام الجريدة</h3>
                     <ul class="space-y-2 text-sm text-editorial-secondary">
@@ -259,13 +243,12 @@
                         <li><a href="#home" onclick="navigateToCategory('دروس استراتيجية'); return false;" class="hover:text-editorial-burgundy transition">دروس استراتيجية</a></li>
                     </ul>
                 </div>
-                <!-- Institutional Links -->
                 <div>
                     <h3 class="text-sm font-bold text-editorial-primary mb-3">المؤسسة والمنهجية</h3>
                     <ul class="space-y-2 text-sm text-editorial-secondary">
                         <li><a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-editorial-burgundy transition">الدستور التحريري</a></li>
                         <li><a href="#author" onclick="navigateTo('author'); return false;" class="hover:text-editorial-burgundy transition">صفحة رئيس التحرير</a></li>
-                        <li><span class="text-xs opacity-75">الحياد البنيوي ومنع الاستهداف مبدأ سيادي غير قابل للتجاوز.</span></li>
+                        <li><span class="text-xs opacity-75">تحليل السياسات والأحداث وفق الأدلة والمصالح والسياقات التاريخية.</span></li>
                     </ul>
                 </div>
             </div>
@@ -284,35 +267,39 @@
     <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
     <script>
         /* =========================================================================
-           1. AUTHOR PROFILE DATA
+           1. LIVE GOOGLE SHEETS CSV SOURCE (غرفة أخبار الديوان)
+           ========================================================================= */
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTzLAMG8pfG3Ytavye0PVAvpyF-4yx3WMJsVwp0s_SVQ780_rNTrDKBIUNL4avOAyZFXAhKkBayLeEN/pub?gid=0&single=true&output=csv";
+
+        /* =========================================================================
+           2. AUTHOR PROFILE DATA
            ========================================================================= */
         const AUTHOR_PROFILE = {
             id: "founder",
-            name: "د/ أحمد هاشم الفرجاني",
+            name: "د. أحمد هاشم الفرجاني",
+            signature: "رئيس التحرير: د. أحمد هاشم الفرجاني",
             initials: "أ",
-            role: "رئيس تحرير ومؤسس جريدة الديوان | باحث في التاريخ السياسي",
-            bio: "كاتب وباحث متخصص في قراءة التحولات الجيوسياسية والاقتصادية المعاصرة من خلال عدسة التاريخ المقارن. يسعى عبر «الديوان» إلى تقديم نموذج صحفي عربي رصين يبتعد عن الاستقطاب اللحظي، ويركز على تفكيك البنى العميقة للمصالح وموازين القوى واستخلاص الدروس الاستراتيجية لصانع القرار والقارئ المثقف.",
-            focusAreas: ["التاريخ السياسي المقارن", "التحليل الاستراتيجي", "تاريخ العلاقات الدولية", "الاقتصاد السياسي"],
-            email: "editorial@aldiwan-journal.example",
-            twitter: "#",
-            linkedin: "#"
+            role: "مؤسس ورئيس تحرير جريدة «الديوان» | مدرس مساعد بكلية الآداب – جامعة بني سويف",
+            bio: "باحث في التاريخ القديم (اليوناني والروماني)، ومدرس مساعد بكلية الآداب – جامعة بني سويف. يهتم بالتاريخ السياسي والعسكري، والتحليل التاريخي للتحولات السياسية المعاصرة. مؤسس ورئيس تحرير جريدة «الديوان»، وهي منصة تحليلية مستقلة تسعى إلى قراءة الأحداث الراهنة في ضوء السياقات والتجارب التاريخية.",
+            focusAreas: ["التاريخ القديم (اليوناني والروماني)", "التاريخ السياسي والعسكري", "التحليل التاريخي للتحولات المعاصرة", "التاريخ المقارن"],
+            email: "editorial@aldiwan-journal.example"
         };
 
         /* =========================================================================
-           2. ARTICLES DATABASE
+           3. DEFAULT / ARCHIVE ARTICLES
            ========================================================================= */
-        const ARTICLES = [
+        const DEFAULT_ARTICLES = [
             {
                 id: "syria-military-integration-france-1944",
                 title: "دمج المؤسسة العسكرية السورية: تحديات الانتقال من الفصائلية إلى العقيدة الوطنية الموحدة",
                 category: "تحليلات دولية",
-                historicalParallel: "إعادة دمج قوات المقاومة الداخلية (FFI) في الجيش الفرنسي النظامي (1944-1945)",
+                historicalParallel: "إعادة دمج قوات المقاومة الداخلية (FFI) في الجيش الفرنسي النظامي (1944–1945)",
                 date: "1 يناير 2027",
                 readTime: "6 دقائق قراءة",
                 authorId: "founder",
                 featured: true,
                 artworkType: "diplomacy",
-                executiveSummary: "تواجه السلطة الانتقالية في سوريا تحدياً هيكلياً يتمثل في تفكيك تركة الفصائلية المسلحة ودمج التشكيلات المتنوعة تحت مظلة قيادة مركزية واحدة. وتقدم تجربة إعادة بناء الجيش الفرنسي عام 1944 نموذجاً تاريخياً لفهم شروط الانتقال السلس من اللامركزية إلى العقيدة الوطنية الموحدة.",
+                executiveSummary: "تواجه السلطة الانتقالية في سوريا تحدياً هيكلياً يتمثل في تفكيك تركة الفصائلية المسلحة وبناء جيش وطني احترافي موحد. وتكشف تجربة دمج قوات المقاومة الفرنسية بعد تحرير فرنسا عام 1944 أن نجاح هذا الانتقال يرتبط بصياغة عقيدة وطنية جامعة ومؤسسات قادرة على إدارة التنوع بمرونة.",
                 sections: {
                     contemporary: "تمر الجمهورية العربية السورية بمرحلة مفصلية تتزامن مع الذكرى السنوية الثانية للتحول السياسي الجذري الذي شهدته البلاد في ديسمبر/كانون الأول 2024، والذي أسفر عن نهاية المؤسسة الحاكمة السابقة وانهيار الجيش السوري السابق، الذي ورث تركة ثقيلة وتداعيات معقدة جراء سنوات طويلة من النزاع الميداني والاقتصادي. وتواجه السلطة الانتقالية الجديدة اليوم تحدياً هيكلياً يتمثل في ضرورة تفكيك تركة الفصائلية المسلحة وإعادة صياغة المشهد الأمني العسكري، عبر مساعٍ حثيثة لدمج التشكيلات المتنوعة تحت مظلة قيادة مركزية واحدة، بهدف فرض سيادة الدولة، وإعادة بناء جيش وطني احترافي قادر على مواجهة التحديات الاستراتيجية وحفظ الاستقرار الداخلي الذي يعد الركيزة الأساسية لأي مسار مستقبلي للتعافي الاقتصادي وإعادة الإعمار.",
                     analysis: "تتطلب عملية إعادة هيكلة الجيوش في أعقاب التحولات الكبرى تفكيكاً دقيقاً لتقاطعات المصالح بين الأطراف الفاعلة. فالسلطة الانتقالية تجد مصلحتها الاستراتيجية العليا في ترسيخ سلطة مركزية موحدة تنهي حالة التشظي العسكري، بينما تسعى الفصائل المسلحة السابقة إلى ضمان الانتقال السلس من العمل اللامركزي إلى العمل المؤسساتي المنهجي، وحماية المكتسبات ضمن هيكل الدفاع الوطني الجديد. وعلى الصعيد الإقليمي والدولي، يرتبط تقييم هذا المخاض ارتباطاً وثيقاً بمدى نجاح الدولة السورية في سد الفراغات الأمنية ومنع استغلالها من قبل تنظيمات متطرفة أو قوى خارجية. وتتراوح السيناريوهات المستقبلية بين مسارين أساسيين: الأول؛ نجاح المؤسسة العسكرية الجديدة في توحيد التسلسل القيادي وصياغة عقيدة قتالية موحدة، مما يفضي إلى استقرار أمني يعزز الثقة الدولية والإقليمية. والثاني؛ تعثر مسار الدمج اللوجستي والمؤسسي، وما يمثله ذلك من احتمالية استمرار التوترات البينية، وتراجع هيبة الدولة، وبقاء الجغرافيا السورية عرضة لتجاذبات نفوذ معقدة.",
@@ -320,16 +307,237 @@
                     strategicLesson: "يُظهر التاريخ العسكري المقارن أن نجاح عمليات الانتقال من الفصائلية إلى الوطنية العسكرية لا يعتمد فقط على الحسم الميداني، بل على القدرة على بناء «عقيدة وطنية جامعة» تتجاوز الانتماءات الضيقة، وتوفير مظلة اندماج عادلة تضمن استيعاب المقاتلين ضمن خطط تسريح وتأهيل واضحة ومدروسة. إن تجاوز تركة النزاعات الطويلة يتطلب مؤسسات مدنية وعسكرية قادرة على إدارة التنوع بمرونة، وإرساء قواعد دقيقة للتسلسل القيادي تمنع تداخل الصلاحيات، لأن غياب المعالجة المؤسسية العميقة لملف الدمج يقود حتماً إلى هشاشة هيكلية تعرض الأمن القومي لأزمات متجددة على المديين المتوسط والطويل."
                 },
                 verificationCard: [
-                    "الحدث التاريخي المقارن: إعادة دمج قوات المقاومة الداخلية (FFI) في الجيش الفرنسي النظامي (1944-1945).",
-                    "الحقبة الزمنية والجغرافيا: منتصف الأربعينيات من القرن العشرين (مرحلة التحرير وبناء الجمهورية الفرنسية الرابعة) في الجمهورية الفرنسية.",
-                    "المصادر الموثوقة: كتابات المؤرخ الفرنسي روبرت آرون (Robert Aron) حول تاريخ المقاومة الفرنسية والتحرير، ومذكرات الجنرال شارل ديغول (Mémoires de guerre).",
-                    "مراجع إضافية: الدراسات الأكاديمية الصادرة عن وزارة الدفاع الفرنسية (Service historique de la Défense) المتعلقة بتشكيل جيش التحرير ودمج الفصائل."
+                    "الحدث التاريخي المقارن: إعادة دمج قوات المقاومة الداخلية (FFI) في الجيش الفرنسي النظامي (1944–1945).",
+                    "الحقبة الزمنية: منتصف الأربعينيات من القرن العشرين (مرحلة التحرير وبناء الجمهورية الفرنسية الرابعة).",
+                    "الجغرافيا: الجمهورية الفرنسية (التراب الأوروبي والمستعمرات).",
+                    "المصادر التاريخية الموثوقة: كتابات المؤرخ الفرنسي روبرت آرون (Robert Aron) حول تاريخ المقاومة الفرنسية والتحرير؛ ومذكرات الجنرال شارل ديغول (Mémoires de guerre)؛ والدراسات الأكاديمية الصادرة عن أرشيف وزارة الدفاع الفرنسية (Service historique de la Défense)."
                 ]
             }
         ];
 
+        let ARTICLES = [...DEFAULT_ARTICLES];
+
         /* =========================================================================
-           3. STATE MANAGEMENT & ROUTING
+           4. CSV PARSER & AUTOMATIC ARTICLE EXTRACTOR FROM GOOGLE SHEETS
+           ========================================================================= */
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                const next = text[i + 1];
+                if (inQuotes) {
+                    if (c === '"' && next === '"') {
+                        field += '"';
+                        i++;
+                    } else if (c === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += c;
+                    }
+                } else {
+                    if (c === '"') {
+                        inQuotes = true;
+                    } else if (c === ',') {
+                        row.push(field);
+                        field = '';
+                    } else if (c === '\r' && next === '\n') {
+                        row.push(field);
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                        i++;
+                    } else if (c === '\n') {
+                        row.push(field);
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += c;
+                    }
+                }
+            }
+            if (field.length > 0 || row.length > 0) {
+                row.push(field);
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        function cleanMarkdownLine(str) {
+            return (str || '')
+                .replace(/^[\s#*•\-–—]+/, '')
+                .replace(/\*\*/g, '')
+                .trim();
+        }
+
+        function formatRichText(text) {
+            if (!text) return '';
+            const safe = escapeHtml(text.trim());
+            const withBold = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            return withBold
+                .split(/\n+/)
+                .map(p => p.trim())
+                .filter(Boolean)
+                .map(p => `<p>${p}</p>`)
+                .join('');
+        }
+
+        function detectCategoryAndArtwork(fullText) {
+            if (/اقتصاد|تجارة|بنك|عملة|ديون|نفط|غاز|طاقة|ممر|مضيق|موانئ/.test(fullText)) {
+                return { category: 'اقتصاد سياسي', artworkType: /بحر|ممر|مضيق|موانئ/.test(fullText) ? 'maritime' : 'finance' };
+            }
+            if (/معادن|تكنولوجيا|ذكاء|سلاسل إمداد|رقائق/.test(fullText)) {
+                return { category: 'دروس استراتيجية', artworkType: 'minerals' };
+            }
+            return { category: 'تحليلات دولية', artworkType: 'diplomacy' };
+        }
+
+        function formatSheetDate(rawDate) {
+            if (!rawDate || !rawDate.trim()) return 'الديوان';
+            const parsed = new Date(rawDate);
+            if (!isNaN(parsed.getTime())) {
+                try {
+                    return new Intl.DateTimeFormat('ar-EG', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    }).format(parsed);
+                } catch (e) {}
+            }
+            return rawDate.trim();
+        }
+
+        function parseArticleFromDraft(rawDraft, dateStr, rowIndex) {
+            let text = (rawDraft || '').replace(/\r\n/g, '\n').trim();
+            text = text.replace(/^محرر الديوان\s*:?\s*/i, '').trim();
+
+            const markers = [
+                { key: 'contemporary', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:أولاً\s*:?\s*)?(?:تفكيك\s+)?الحدث(?:\s+المعاصر)?\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                { key: 'analysis', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:ثانياً\s*:?\s*)?(?:التحليل السياسي|ما وراء الستار[^:\n]*)\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                { key: 'historicalMirror', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:ثالثاً\s*:?\s*)?المرآة التاريخية[^:\n]*\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                { key: 'strategicLesson', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?(?:رابعاً\s*:?\s*)?الدرس الاستراتيجي\s*:?(?:\*\*)?\s*(?:\n|$)/ },
+                { key: 'verification', regex: /(?:^|\n)\s*(?:#+\s*)?(?:\*\*)?بطاقة التحقق الأكاديمي[^:\n]*\s*:?(?:\*\*)?\s*(?:\n|$)/ }
+            ];
+
+            const found = [];
+            markers.forEach(m => {
+                const match = text.match(m.regex);
+                if (match) {
+                    found.push({
+                        key: m.key,
+                        index: match.index,
+                        end: match.index + match[0].length
+                    });
+                }
+            });
+            found.sort((a, b) => a.index - b.index);
+
+            let title = '';
+            const sections = {
+                contemporary: '',
+                analysis: '',
+                historicalMirror: '',
+                strategicLesson: '',
+                rawFallback: ''
+            };
+            let verificationCard = [];
+
+            if (found.length > 0) {
+                title = cleanMarkdownLine(text.slice(0, found[0].index).split('\n').filter(l => l.trim() && !/^---+$/.test(l.trim()))[0] || '');
+                for (let i = 0; i < found.length; i++) {
+                    const current = found[i];
+                    const nextStart = i + 1 < found.length ? found[i + 1].index : text.length;
+                    const body = text.slice(current.end, nextStart).replace(/\n?---+\n?/g, '\n').trim();
+                    if (current.key === 'verification') {
+                        verificationCard = body
+                            .split('\n')
+                            .map(l => cleanMarkdownLine(l))
+                            .filter(Boolean);
+                    } else {
+                        sections[current.key] = body;
+                    }
+                }
+            } else {
+                const lines = text.split('\n').filter(l => l.trim());
+                title = cleanMarkdownLine(lines[0] || 'تحليل جديد من الديوان');
+                sections.rawFallback = lines.slice(1).join('\n').trim() || text;
+            }
+
+            if (!title) title = 'تحليل جديد من الديوان';
+
+            let historicalParallel = 'قراءة تاريخية مقارنة';
+            const parallelLine = verificationCard.find(l => l.includes('الحدث التاريخي'));
+            if (parallelLine && parallelLine.includes(':')) {
+                historicalParallel = parallelLine.split(':').slice(1).join(':').trim() || historicalParallel;
+            }
+
+            const baseSummarySource = (sections.contemporary || sections.rawFallback || text).replace(/\*\*/g, '').replace(/\n+/g, ' ').trim();
+            const executiveSummary = baseSummarySource.length > 210
+                ? baseSummarySource.slice(0, 210).replace(/\s+\S*$/, '') + '...'
+                : baseSummarySource;
+
+            const wordCount = text.split(/\s+/).filter(Boolean).length;
+            const readMinutes = Math.max(3, Math.ceil(wordCount / 180));
+            const { category, artworkType } = detectCategoryAndArtwork(title + ' ' + text);
+
+            return {
+                id: `diwan-sheet-${rowIndex}`,
+                title,
+                category,
+                historicalParallel,
+                date: formatSheetDate(dateStr),
+                readTime: `${readMinutes} دقائق قراءة`,
+                authorId: "founder",
+                featured: false,
+                artworkType,
+                executiveSummary,
+                sections,
+                verificationCard: verificationCard.length > 0 ? verificationCard : [
+                    "تمت مراجعة واعتماد هذا التحليل وفق الدستور التحريري لجريدة الديوان."
+                ]
+            };
+        }
+
+        async function loadArticlesFromSheet() {
+            try {
+                const res = await fetch(`${SHEET_CSV_URL}&t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const csvText = await res.text();
+                const rows = parseCSV(csvText);
+                if (rows.length <= 1) return;
+
+                const liveArticles = [];
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const dateVal = (r[0] || '').trim();
+                    const statusVal = (r[4] || '').trim();
+                    const draftVal = (r[5] || '').trim();
+
+                    if (statusVal === 'منشور' && draftVal.length > 40) {
+                        liveArticles.push(parseArticleFromDraft(draftVal, dateVal, i));
+                    }
+                }
+
+                if (liveArticles.length > 0) {
+                    liveArticles.reverse();
+                    const existingTitles = new Set(liveArticles.map(a => a.title.trim()));
+                    const remainingDefaults = DEFAULT_ARTICLES.filter(a => !existingTitles.has(a.title.trim()));
+                    ARTICLES = [...liveArticles, ...remainingDefaults].map((art, idx) => ({
+                        ...art,
+                        featured: idx === 0
+                    }));
+                    syncFromHash();
+                }
+            } catch (err) {
+                console.warn('تعذر تحديث المقالات من الشيت حالياً:', err);
+            }
+        }
+
+        /* =========================================================================
+           5. STATE MANAGEMENT & ROUTING
            ========================================================================= */
         const state = {
             view: 'home',
@@ -343,7 +551,7 @@
         const CATEGORIES = ['الكل', 'تحليلات دولية', 'المرآة التاريخية', 'اقتصاد سياسي', 'دروس استراتيجية'];
 
         /* =========================================================================
-           4. ARCHIVAL SVG ARTWORK GENERATOR
+           6. ARCHIVAL SVG ARTWORK GENERATOR
            ========================================================================= */
         function getArchivalArtwork(type, compact = false) {
             const heightClass = compact ? "h-44" : "h-64 sm:h-full min-h-[260px]";
@@ -404,7 +612,7 @@
         }
 
         /* =========================================================================
-           5. VIEW RENDERERS
+           7. VIEW RENDERERS
            ========================================================================= */
         function renderApp() {
             const root = document.getElementById('app-root');
@@ -422,7 +630,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* ---------- HOMEPAGE VIEW ---------- */
         function renderHomeView() {
             const filtered = ARTICLES.filter(art => {
                 const matchCat = state.selectedCategory === 'الكل' || art.category === state.selectedCategory;
@@ -436,13 +643,12 @@
             });
 
             const showHero = ARTICLES.length > 0 && state.selectedCategory === 'الكل' && !state.searchQuery.trim();
-            const heroArticle = ARTICLES.find(a => a.featured) || ARTICLES[0];
+            const heroArticle = showHero ? (ARTICLES.find(a => a.featured) || ARTICLES[0]) : null;
             const gridArticles = showHero ? filtered.filter(a => a.id !== heroArticle.id) : filtered;
 
             return `
                 <div class="fade-in space-y-10">
-                    ${showHero ? `
-                    <!-- HERO FEATURED ARTICLE -->
+                    ${showHero && heroArticle ? `
                     <section class="bg-editorial-card border border-editorial rounded-xl overflow-hidden shadow-sm">
                         <div class="grid grid-cols-1 lg:grid-cols-12">
                             <div class="lg:col-span-5 cursor-pointer" onclick="openArticle('${heroArticle.id}')">
@@ -452,28 +658,28 @@
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2 mb-4">
                                         <span class="px-2.5 py-1 rounded text-xs font-semibold bg-[#7A1F2B] text-white">
-                                            ${heroArticle.category}
+                                            ${escapeHtml(heroArticle.category)}
                                         </span>
                                         <span class="px-2.5 py-1 rounded text-xs font-medium border border-[#B08D57]/50 text-editorial-brass bg-editorial-subtle">
-                                            النظير التاريخي: ${heroArticle.historicalParallel}
+                                            النظير التاريخي: ${escapeHtml(heroArticle.historicalParallel)}
                                         </span>
                                     </div>
                                     <h2 onclick="openArticle('${heroArticle.id}')" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug text-editorial-primary hover:text-editorial-burgundy cursor-pointer transition mb-4">
-                                        ${heroArticle.title}
+                                        ${escapeHtml(heroArticle.title)}
                                     </h2>
                                     <p class="text-editorial-secondary text-sm sm:text-base leading-relaxed mb-6">
-                                        ${heroArticle.executiveSummary}
+                                        ${escapeHtml(heroArticle.executiveSummary)}
                                     </p>
                                 </div>
                                 <div class="pt-4 border-t border-editorial flex flex-wrap items-center justify-between gap-3 text-xs text-editorial-secondary">
                                     <div class="flex items-center gap-2">
                                         <button onclick="navigateTo('author')" class="font-semibold text-editorial-primary hover:text-editorial-burgundy transition">
-                                            ${AUTHOR_PROFILE.name}
+                                            ${AUTHOR_PROFILE.signature}
                                         </button>
                                         <span>•</span>
-                                        <span>${heroArticle.date}</span>
+                                        <span>${escapeHtml(heroArticle.date)}</span>
                                         <span>•</span>
-                                        <span>${heroArticle.readTime}</span>
+                                        <span>${escapeHtml(heroArticle.readTime)}</span>
                                     </div>
                                     <button onclick="openArticle('${heroArticle.id}')" class="font-semibold text-editorial-burgundy hover:underline">
                                         قراءة التحليل كاملاً ←
@@ -484,7 +690,6 @@
                     </section>
                     ` : ''}
 
-                    <!-- CATEGORY FILTER BAR -->
                     <section>
                         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-editorial mb-6">
                             <div class="flex flex-wrap items-center gap-2">
@@ -501,7 +706,6 @@
                             ` : ''}
                         </div>
 
-                        <!-- ARTICLES GRID -->
                         ${gridArticles.length > 0 ? `
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 ${gridArticles.map(art => `
@@ -512,30 +716,30 @@
                                             </div>
                                             <div class="p-5">
                                                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                                                    <span class="text-xs font-semibold text-editorial-burgundy">${art.category}</span>
-                                                    <span class="text-[11px] text-editorial-secondary">${art.readTime}</span>
+                                                    <span class="text-xs font-semibold text-editorial-burgundy">${escapeHtml(art.category)}</span>
+                                                    <span class="text-[11px] text-editorial-secondary">${escapeHtml(art.readTime)}</span>
                                                 </div>
                                                 <div class="mb-3 px-2.5 py-1 rounded bg-editorial-subtle border border-editorial text-[11px] text-editorial-brass font-medium">
-                                                    المرآة التاريخية: ${art.historicalParallel}
+                                                    المرآة التاريخية: ${escapeHtml(art.historicalParallel)}
                                                 </div>
                                                 <h3 onclick="openArticle('${art.id}')" class="font-serif text-xl font-bold leading-snug text-editorial-primary hover:text-editorial-burgundy cursor-pointer transition mb-2.5">
-                                                    ${art.title}
+                                                    ${escapeHtml(art.title)}
                                                 </h3>
                                                 <p class="text-xs sm:text-sm text-editorial-secondary leading-relaxed line-clamp-3">
-                                                    ${art.executiveSummary}
+                                                    ${escapeHtml(art.executiveSummary)}
                                                 </p>
                                             </div>
                                         </div>
                                         <div class="px-5 py-3.5 border-t border-editorial flex items-center justify-between text-xs text-editorial-secondary bg-editorial-subtle/40">
                                             <button onclick="navigateTo('author')" class="font-medium text-editorial-primary hover:text-editorial-burgundy transition truncate">
-                                                ${AUTHOR_PROFILE.name}
+                                                ${AUTHOR_PROFILE.signature}
                                             </button>
-                                            <span class="shrink-0">${art.date}</span>
+                                            <span class="shrink-0">${escapeHtml(art.date)}</span>
                                         </div>
                                     </article>
                                 `).join('')}
                             </div>
-                        ` : (!showHero ? `
+                        ` : (filtered.length === 0 ? `
                             <div class="text-center py-14 bg-editorial-card border border-editorial rounded-xl">
                                 <p class="font-serif text-xl text-editorial-primary mb-2">لا توجد مقالات في هذا القسم حالياً</p>
                                 <button onclick="clearSearch(); setCategory('الكل');" class="mt-2 px-4 py-2 rounded-lg bg-[#7A1F2B] text-white text-xs font-medium">
@@ -545,9 +749,7 @@
                         ` : '')}
                     </section>
 
-                    <!-- NEWSLETTER & MONETIZATION-READY ZONE -->
                     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
-                        <!-- Weekly Newsletter -->
                         <div class="lg:col-span-8 bg-editorial-card border border-editorial rounded-xl p-6 sm:p-8 flex flex-col justify-center">
                             <span class="text-xs font-semibold text-editorial-brass uppercase tracking-wider mb-1">نشرة الديوان الأسبوعية</span>
                             <h3 class="font-serif text-2xl font-bold text-editorial-primary mb-2">ملخص أسبوعي هادئ للتحولات السياسية ودروس التاريخ</h3>
@@ -560,7 +762,6 @@
                             </form>
                         </div>
 
-                        <!-- Future Sponsorship / AdSense Ready Placeholder -->
                         <div class="lg:col-span-4 bg-editorial-subtle border border-dashed border-[#B08D57]/60 rounded-xl p-6 flex flex-col items-center justify-center text-center">
                             <span class="text-[11px] font-semibold text-editorial-brass tracking-wide mb-2">مساحة رعاية مؤسسية / إعلان</span>
                             <p class="font-serif text-lg text-editorial-primary mb-1">جاهزة للربط المستقبلي</p>
@@ -573,54 +774,58 @@
             `;
         }
 
-        /* ---------- ARTICLE READER VIEW ---------- */
         function renderArticleView(articleId) {
             const art = ARTICLES.find(a => a.id === articleId) || ARTICLES[0];
+            if (!art) return renderHomeView();
             const related = ARTICLES.filter(a => a.id !== art.id).slice(0, 3);
+
+            const bodyHtml = art.sections.rawFallback
+                ? formatRichText(art.sections.rawFallback)
+                : `
+                    ${art.sections.contemporary ? `<h2>أولاً: تفكيك الحدث المعاصر</h2>${formatRichText(art.sections.contemporary)}` : ''}
+                    ${art.sections.analysis ? `<h2>ثانياً: ما وراء الستار — المصالح وموازين القوى</h2>${formatRichText(art.sections.analysis)}` : ''}
+                    ${art.sections.historicalMirror ? `<h2>ثالثاً: المرآة التاريخية — أوجه التشابه وحدود الاختلاف</h2>${formatRichText(art.sections.historicalMirror)}` : ''}
+                    ${art.sections.strategicLesson ? `<h2>رابعاً: الدرس الاستراتيجي</h2>${formatRichText(art.sections.strategicLesson)}` : ''}
+                `;
 
             return `
                 <article class="fade-in max-w-4xl mx-auto">
-                    <!-- Breadcrumb -->
                     <div class="flex items-center gap-2 text-xs text-editorial-secondary mb-6">
                         <button onclick="navigateTo('home')" class="hover:text-editorial-burgundy transition">الرئيسية</button>
                         <span>/</span>
-                        <button onclick="navigateToCategory('${art.category}')" class="hover:text-editorial-burgundy transition">${art.category}</button>
+                        <button onclick="navigateToCategory('${art.category}')" class="hover:text-editorial-burgundy transition">${escapeHtml(art.category)}</button>
                     </div>
 
-                    <!-- Article Header -->
                     <header class="mb-8">
                         <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded text-xs font-semibold bg-[#7A1F2B] text-white">${art.category}</span>
+                            <span class="px-3 py-1 rounded text-xs font-semibold bg-[#7A1F2B] text-white">${escapeHtml(art.category)}</span>
                             <span class="px-3 py-1 rounded text-xs font-medium border border-[#B08D57]/50 text-editorial-brass bg-editorial-subtle">
-                                النظير التاريخي: ${art.historicalParallel}
+                                النظير التاريخي: ${escapeHtml(art.historicalParallel)}
                             </span>
                         </div>
 
                         <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-snug text-editorial-primary mb-6">
-                            ${art.title}
+                            ${escapeHtml(art.title)}
                         </h1>
 
-                        <!-- Executive Summary Callout -->
                         <div class="p-5 sm:p-6 rounded-xl bg-editorial-subtle border-r-4 border-[#7A1F2B] mb-6">
                             <span class="block text-xs font-bold text-editorial-burgundy mb-1.5">ملخص تنفيذي</span>
                             <p class="text-sm sm:text-base text-editorial-primary leading-relaxed font-medium">
-                                ${art.executiveSummary}
+                                ${escapeHtml(art.executiveSummary)}
                             </p>
                         </div>
 
-                        <!-- Author Mini-Bar & Share Controls -->
                         <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-editorial">
                             <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('author')">
                                 <div class="w-11 h-11 rounded-full bg-[#7A1F2B] text-white font-serif text-xl font-bold flex items-center justify-center shrink-0">
                                     ${AUTHOR_PROFILE.initials}
                                 </div>
                                 <div>
-                                    <div class="text-sm font-bold text-editorial-primary hover:text-editorial-burgundy transition">${AUTHOR_PROFILE.name}</div>
-                                    <div class="text-xs text-editorial-secondary">${art.date} • ${art.readTime}</div>
+                                    <div class="text-sm font-bold text-editorial-primary hover:text-editorial-burgundy transition">${AUTHOR_PROFILE.signature}</div>
+                                    <div class="text-xs text-editorial-secondary">${escapeHtml(art.date)} • ${escapeHtml(art.readTime)}</div>
                                 </div>
                             </div>
 
-                            <!-- Share Buttons -->
                             <div class="flex items-center gap-2">
                                 <button onclick="copyArticleLink()" class="px-3 py-1.5 rounded-lg border border-editorial bg-editorial-card text-xs font-medium text-editorial-primary hover:border-[#7A1F2B] transition">
                                     نسخ الرابط
@@ -635,27 +840,21 @@
                         </div>
                     </header>
 
-                    <!-- Archival Header Illustration -->
                     <div class="rounded-xl overflow-hidden border border-editorial mb-8">
                         ${getArchivalArtwork(art.artworkType, true)}
                     </div>
 
-                    <!-- 4-Part Constitutional Article Body -->
                     <div class="article-prose bg-editorial-card border border-editorial rounded-xl p-6 sm:p-10 shadow-sm">
-                        <h2>أولاً: تفكيك الحدث المعاصر</h2>
-                        <p>${art.sections.contemporary}</p>
+                        ${bodyHtml}
 
-                        <h2>ثانياً: ما وراء الستار — المصالح وموازين القوى</h2>
-                        <p>${art.sections.analysis}</p>
-
-                        <h2>ثالثاً: المرآة التاريخية — أوجه التشابه وحدود الاختلاف</h2>
-                        <p>${art.sections.historicalMirror}</p>
-
-                        <h2>رابعاً: الدرس الاستراتيجي</h2>
-                        <p>${art.sections.strategicLesson}</p>
+                        <div class="mt-8 pt-5 border-t border-editorial flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-serif text-lg sm:text-xl font-bold text-editorial-burgundy">
+                                ${AUTHOR_PROFILE.signature}
+                            </span>
+                            <span class="text-xs text-editorial-secondary">${escapeHtml(art.date)}</span>
+                        </div>
                     </div>
 
-                    <!-- Academic Verification Card (Collapsible) -->
                     <section class="mt-8 bg-editorial-subtle border border-[#B08D57]/50 rounded-xl overflow-hidden">
                         <button onclick="toggleVerificationCard()" class="w-full px-6 py-4 flex items-center justify-between text-right font-bold text-editorial-primary hover:bg-editorial-card/50 transition">
                             <span class="flex items-center gap-2 text-sm sm:text-base">
@@ -666,23 +865,22 @@
                         </button>
                         <div id="verification-content" class="px-6 pb-5 pt-1 border-t border-editorial">
                             <ul class="space-y-2.5 text-xs sm:text-sm text-editorial-secondary list-disc pr-5 leading-relaxed">
-                                ${art.verificationCard.map(item => `<li>${item}</li>`).join('')}
+                                ${art.verificationCard.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
                             </ul>
                         </div>
                     </section>
 
                     ${related.length > 0 ? `
-                    <!-- Related Articles -->
                     <section class="mt-12 pt-8 border-t border-editorial">
                         <h3 class="font-serif text-2xl font-bold text-editorial-primary mb-6">قراءات ذات صلة من أرشيف الديوان</h3>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                             ${related.map(rel => `
                                 <div onclick="openArticle('${rel.id}')" class="editorial-card cursor-pointer bg-editorial-card border border-editorial rounded-xl p-5 flex flex-col justify-between">
                                     <div>
-                                        <span class="text-xs font-semibold text-editorial-burgundy">${rel.category}</span>
-                                        <h4 class="font-serif text-lg font-bold text-editorial-primary hover:text-editorial-burgundy mt-1.5 mb-2 leading-snug">${rel.title}</h4>
+                                        <span class="text-xs font-semibold text-editorial-burgundy">${escapeHtml(rel.category)}</span>
+                                        <h4 class="font-serif text-lg font-bold text-editorial-primary hover:text-editorial-burgundy mt-1.5 mb-2 leading-snug">${escapeHtml(rel.title)}</h4>
                                     </div>
-                                    <span class="text-xs text-editorial-secondary mt-3">${rel.date} • ${rel.readTime}</span>
+                                    <span class="text-xs text-editorial-secondary mt-3">${escapeHtml(rel.date)} • ${escapeHtml(rel.readTime)}</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -692,22 +890,18 @@
             `;
         }
 
-        /* ---------- AUTHOR PROFILE VIEW ---------- */
         function renderAuthorView() {
             return `
                 <div class="fade-in max-w-5xl mx-auto space-y-10">
-                    <!-- Author Header Card -->
                     <section class="bg-editorial-card border border-editorial rounded-xl p-6 sm:p-10 shadow-sm">
                         <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 text-center md:text-right">
-                            <!-- Circular Monogram Avatar -->
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#7A1F2B] text-white font-serif text-4xl sm:text-5xl font-bold flex items-center justify-center border-4 border-[#B08D57]/40 shrink-0 shadow">
                                 ${AUTHOR_PROFILE.initials}
                             </div>
 
-                            <!-- Author Details -->
                             <div class="flex-grow">
                                 <span class="inline-block px-3 py-1 rounded bg-editorial-subtle border border-editorial text-xs font-semibold text-editorial-brass mb-2">
-                                    رئيس التحرير
+                                    البطاقة التعريفية
                                 </span>
                                 <h1 class="font-serif text-3xl sm:text-4xl font-bold text-editorial-primary mb-1.5">
                                     ${AUTHOR_PROFILE.name}
@@ -719,7 +913,6 @@
                                     ${AUTHOR_PROFILE.bio}
                                 </p>
 
-                                <!-- Focus Areas -->
                                 <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-5">
                                     ${AUTHOR_PROFILE.focusAreas.map(area => `
                                         <span class="px-3 py-1 rounded-full text-xs bg-editorial-subtle border border-editorial text-editorial-primary">
@@ -728,12 +921,11 @@
                                     `).join('')}
                                 </div>
 
-                                <!-- Stats & Social -->
                                 <div class="pt-4 border-t border-editorial flex flex-wrap items-center justify-center md:justify-between gap-4 text-xs text-editorial-secondary">
                                     <div class="flex items-center gap-4">
                                         <span><strong class="text-editorial-primary text-sm">${ARTICLES.length}</strong> مقالات تحليلية منشورة</span>
                                         <span>•</span>
-                                        <span>مؤسس ورئيس تحرير جريدة الديوان</span>
+                                        <span>مؤسس ورئيس تحرير جريدة «الديوان»</span>
                                     </div>
                                     <div class="flex items-center gap-3">
                                         <button onclick="copyText('${AUTHOR_PROFILE.email}', 'تم نسخ البريد الإلكتروني')" class="hover:text-editorial-burgundy font-medium transition">
@@ -745,7 +937,6 @@
                         </div>
                     </section>
 
-                    <!-- Author's Articles Chronological List -->
                     <section>
                         <h2 class="font-serif text-2xl font-bold text-editorial-primary pb-3 border-b border-editorial mb-6">
                             أرشيف المقالات المنشورة
@@ -755,20 +946,20 @@
                                 <article onclick="openArticle('${art.id}')" class="editorial-card cursor-pointer bg-editorial-card border border-editorial rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div class="space-y-1.5">
                                         <div class="flex flex-wrap items-center gap-2 text-xs">
-                                            <span class="font-semibold text-editorial-burgundy">${art.category}</span>
+                                            <span class="font-semibold text-editorial-burgundy">${escapeHtml(art.category)}</span>
                                             <span class="text-editorial-secondary">•</span>
-                                            <span class="text-editorial-brass">النظير التاريخي: ${art.historicalParallel}</span>
+                                            <span class="text-editorial-brass">النظير التاريخي: ${escapeHtml(art.historicalParallel)}</span>
                                         </div>
                                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-editorial-primary hover:text-editorial-burgundy transition">
-                                            ${art.title}
+                                            ${escapeHtml(art.title)}
                                         </h3>
                                         <p class="text-xs sm:text-sm text-editorial-secondary line-clamp-2">
-                                            ${art.executiveSummary}
+                                            ${escapeHtml(art.executiveSummary)}
                                         </p>
                                     </div>
                                     <div class="shrink-0 text-xs text-editorial-secondary sm:text-left">
-                                        <div class="font-medium text-editorial-primary">${art.date}</div>
-                                        <div>${art.readTime}</div>
+                                        <div class="font-medium text-editorial-primary">${escapeHtml(art.date)}</div>
+                                        <div>${escapeHtml(art.readTime)}</div>
                                     </div>
                                 </article>
                             `).join('')}
@@ -778,7 +969,6 @@
             `;
         }
 
-        /* ---------- EDITORIAL CONSTITUTION & ABOUT VIEW ---------- */
         function renderAboutView() {
             return `
                 <div class="fade-in max-w-4xl mx-auto space-y-8">
@@ -792,7 +982,6 @@
                         </p>
                     </header>
 
-                    <!-- Vision & Mission -->
                     <section class="bg-editorial-card border border-editorial rounded-xl p-6 sm:p-8 space-y-4">
                         <h2 class="font-serif text-2xl font-bold text-editorial-primary">1. الرؤية والرسالة</h2>
                         <p class="text-sm sm:text-base text-editorial-secondary leading-relaxed">
@@ -800,54 +989,26 @@
                         </p>
                     </section>
 
-                    <!-- Sovereign Neutrality Clause -->
                     <section class="bg-editorial-card border-r-4 border-[#7A1F2B] border-y border-l border-editorial rounded-xl p-6 sm:p-8 space-y-3">
-                        <span class="inline-block px-2.5 py-0.5 rounded bg-[#7A1F2B] text-white text-xs font-semibold">بند سيادي غير قابل للتجاوز</span>
-                        <h2 class="font-serif text-2xl font-bold text-editorial-primary">2. الحياد البنيوي ومنع الاستهداف</h2>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-[#7A1F2B] text-white text-xs font-semibold">مبدأ تحريري أساسي</span>
+                        <h2 class="font-serif text-2xl font-bold text-editorial-primary">2. السياسة التحريرية والاستقلالية</h2>
                         <p class="text-sm sm:text-base text-editorial-primary leading-relaxed font-medium">
-                            لا يهاجم التحليل في «الديوان» أو يدين أو يسخر من أي فئة، أو جهة، أو شخصية، أو رئيس، أو نظام سياسي.
-                        </p>
-                        <p class="text-sm sm:text-base text-editorial-secondary leading-relaxed">
-                            يقوم المنهج التحريري حصراً على <strong>التفكيك البنيوي والتحليل التاريخي الرصين</strong>؛ أي تحليل المصالح، وموازين القوى، والآليات المؤسسية، والأنماط التاريخية، مع التعامل مع جميع الأطراف كفاعلين سياسيين ضمن سياق موضوعي خالٍ من الشخصنة أو الأحكام الأيديولوجية.
+                            لا يستهدف الديوان الأشخاص أو الجماعات بخطاب تعبوي، ولا يتبنى مواقف سياسية مسبقة. ويخضع السياسات والقرارات والأحداث للتحليل والتقييم وفق الأدلة والمصالح والسياقات التاريخية.
                         </p>
                     </section>
 
-                    <!-- Historical Methodology -->
                     <section class="bg-editorial-card border border-editorial rounded-xl p-6 sm:p-8 space-y-3">
                         <h2 class="font-serif text-2xl font-bold text-editorial-primary">3. المنهجية التاريخية</h2>
                         <p class="text-sm sm:text-base text-editorial-secondary leading-relaxed">
                             التاريخ لا يعيد نفسه حرفياً، بل «يتناغم». ترفض الجريدة الإسقاطات التاريخية السطحية؛ ويلتزم كل مقال بإبراز <strong>أوجه التشابه البنيوي</strong> (في الدوافع والآليات) جنباً إلى جنب مع <strong>أوجه الاختلاف الجوهرية</strong> (في السياق والأدوات) بين الحدث المعاصر ونظيره التاريخي، مع إرفاق «بطاقة تحقق أكاديمي» في نهاية كل مقال.
                         </p>
                     </section>
-
-                    <!-- Fixed 4-Part Structure -->
-                    <section class="bg-editorial-card border border-editorial rounded-xl p-6 sm:p-8 space-y-4">
-                        <h2 class="font-serif text-2xl font-bold text-editorial-primary">4. الهيكل الثابت للمقال التحليلي</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-4 rounded-lg bg-editorial-subtle border border-editorial">
-                                <div class="font-serif font-bold text-lg text-editorial-burgundy mb-1">أولاً: تفكيك الحدث المعاصر</div>
-                                <p class="text-xs sm:text-sm text-editorial-secondary">سرد وصفي دقيق ومكثف لما جرى، بعيداً عن الإثارة.</p>
-                            </div>
-                            <div class="p-4 rounded-lg bg-editorial-subtle border border-editorial">
-                                <div class="font-serif font-bold text-lg text-editorial-burgundy mb-1">ثانياً: ما وراء الستار</div>
-                                <p class="text-xs sm:text-sm text-editorial-secondary">تحليل الحسابات، المصالح المتقاطعة، وموازين القوى.</p>
-                            </div>
-                            <div class="p-4 rounded-lg bg-editorial-subtle border border-editorial">
-                                <div class="font-serif font-bold text-lg text-editorial-burgundy mb-1">ثالثاً: المرآة التاريخية</div>
-                                <p class="text-xs sm:text-sm text-editorial-secondary">استدعاء حدث تاريخي موثق وتوضيح أوجه الشبه وحدود الاختلاف.</p>
-                            </div>
-                            <div class="p-4 rounded-lg bg-editorial-subtle border border-editorial">
-                                <div class="font-serif font-bold text-lg text-editorial-burgundy mb-1">رابعاً: الدرس الاستراتيجي</div>
-                                <p class="text-xs sm:text-sm text-editorial-secondary">خلاصة معرفية عملية للقارئ وصانع القرار.</p>
-                            </div>
-                        </div>
-                    </section>
                 </div>
             `;
         }
 
         /* =========================================================================
-           6. INTERACTION & NAVIGATION HANDLERS
+           8. INTERACTION & NAVIGATION HANDLERS
            ========================================================================= */
         function navigateTo(view, articleId = null) {
             state.view = view;
@@ -970,13 +1131,13 @@
         }
 
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({
+            return String(str || '').replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[m]));
         }
 
         /* =========================================================================
-           7. HASH ROUTER & INITIALIZATION
+           9. HASH ROUTER & INITIALIZATION
            ========================================================================= */
         function syncFromHash() {
             const hash = window.location.hash.replace('#', '');
@@ -1012,6 +1173,7 @@
             }
 
             syncFromHash();
+            loadArticlesFromSheet();
         };
     </script>
 </body>
