@@ -267,12 +267,13 @@
     <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
     <script>
         /* =========================================================================
-           1. LIVE GOOGLE SHEETS CSV SOURCE (غرفة أخبار الديوان)
+1. LIVE GOOGLE SHEETS CSV SOURCE & FORMSPREE NEWSLETTER ENDPOINT
            ========================================================================= */
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTzLAMG8pfG3Ytavye0PVAvpyF-4yx3WMJsVwp0s_SVQ780_rNTrDKBIUNL4avOAyZFXAhKkBayLeEN/pub?gid=0&single=true&output=csv";
+        const FORMSPREE_NEWSLETTER_URL = "https://formspree.io/f/xgaybwlp";
 
         /* =========================================================================
-           2. AUTHOR PROFILE DATA
+2. AUTHOR PROFILE DATA
            ========================================================================= */
         const AUTHOR_PROFILE = {
             id: "founder",
@@ -286,7 +287,7 @@
         };
 
         /* =========================================================================
-           3. DEFAULT / ARCHIVE ARTICLES
+3. DEFAULT / ARCHIVE ARTICLES
            ========================================================================= */
         const DEFAULT_ARTICLES = [
             {
@@ -318,7 +319,7 @@
         let ARTICLES = [...DEFAULT_ARTICLES];
 
         /* =========================================================================
-           4. CSV PARSER & AUTOMATIC ARTICLE EXTRACTOR FROM GOOGLE SHEETS
+4. CSV PARSER & AUTOMATIC ARTICLE EXTRACTOR FROM GOOGLE SHEETS
            ========================================================================= */
         function parseCSV(text) {
             const rows = [];
@@ -429,9 +430,9 @@
             let text = (rawDraft || '').replace(/\r\n/g, '\n').trim();
             text = text.replace(/^محرر الديوان\s*:?\s*/i, '').trim();
 
-            // 1. Extract "الباب: ..." if present at the top
+            // 1. Extract "الباب: ..." if present at the top (also tolerates stray brackets/stars)
             let explicitCategory = '';
-            const catMatch = text.match(/^\s*(?:#+\s*)?(?:\*\*)?الباب\s*:\s*([^\n*]+)(?:\*\*)?\s*\n+/);
+            const catMatch = text.match(/^\s*[\[\(]?(?:#+\s*)?(?:\*\*)?الباب\s*:\s*([^\n*\]\)]+)(?:\*\*)?[\]\)]?\s*\n+/);
             if (catMatch) {
                 explicitCategory = catMatch[1].trim();
                 text = text.slice(catMatch[0].length).trim();
@@ -575,7 +576,7 @@
         }
 
         /* =========================================================================
-           5. STATE MANAGEMENT & ROUTING
+5. STATE MANAGEMENT & ROUTING
            ========================================================================= */
         const state = {
             view: 'home',
@@ -589,7 +590,7 @@
         const CATEGORIES = ['الكل', 'تحليلات دولية', 'المرآة التاريخية', 'اقتصاد سياسي', 'دروس استراتيجية'];
 
         /* =========================================================================
-           6. ARCHIVAL SVG ARTWORK GENERATOR
+6. ARCHIVAL SVG ARTWORK GENERATOR
            ========================================================================= */
         function getArchivalArtwork(type, compact = false) {
             const heightClass = compact ? "h-44" : "h-64 sm:h-full min-h-[260px]";
@@ -650,7 +651,7 @@
         }
 
         /* =========================================================================
-           7. VIEW RENDERERS
+7. VIEW RENDERERS
            ========================================================================= */
         function renderApp() {
             const root = document.getElementById('app-root');
@@ -788,18 +789,21 @@
                     </section>
 
                     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
-                        <div class="lg:col-span-8 bg-editorial-card border border-editorial rounded-xl p-6 sm:p-8 flex flex-col justify-center">
+                        <!-- عند إعادة تفعيل مربع الإعلان أدناه وقت ربط AdSense، غيّر lg:col-span-12 إلى lg:col-span-8 -->
+                        <div class="lg:col-span-12 bg-editorial-card border border-editorial rounded-xl p-6 sm:p-8 flex flex-col justify-center">
                             <span class="text-xs font-semibold text-editorial-brass uppercase tracking-wider mb-1">نشرة الديوان الأسبوعية</span>
                             <h3 class="font-serif text-2xl font-bold text-editorial-primary mb-2">ملخص أسبوعي هادئ للتحولات السياسية ودروس التاريخ</h3>
                             <p class="text-sm text-editorial-secondary mb-5">تصلك صباح كل جمعة، خالية من الضجيج الإخباري، ومصممة للقارئ الباحث عن العمق.</p>
-                            <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-3">
-                                <input type="email" id="newsletter-email" required placeholder="أدخل بريدك الإلكتروني..." class="flex-grow px-4 py-2.5 rounded-lg border border-editorial bg-editorial-main text-editorial-primary text-sm focus:outline-none focus:border-[#7A1F2B]">
-                                <button type="submit" class="px-6 py-2.5 rounded-lg bg-[#7A1F2B] hover:bg-[#5B151F] text-white text-sm font-semibold transition shrink-0">
+                            <form id="diwan-newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                                <input type="email" id="newsletter-email" name="email" required placeholder="أدخل بريدك الإلكتروني..." class="flex-grow px-4 py-2.5 rounded-lg border border-editorial bg-editorial-main text-editorial-primary text-sm focus:outline-none focus:border-[#7A1F2B]">
+                                <button type="submit" id="newsletter-submit-btn" class="px-6 py-2.5 rounded-lg bg-[#7A1F2B] hover:bg-[#5B151F] text-white text-sm font-semibold transition shrink-0">
                                     اشترك مجاناً
                                 </button>
                             </form>
+                            <p id="newsletter-status" class="hidden mt-3 text-xs font-semibold text-editorial-burgundy"></p>
                         </div>
 
+                        <!-- مساحة رعاية مؤسسية / إعلان - مخفية مؤقتاً لحين ربط Google AdSense
                         <div class="lg:col-span-4 bg-editorial-subtle border border-dashed border-[#B08D57]/60 rounded-xl p-6 flex flex-col items-center justify-center text-center">
                             <span class="text-[11px] font-semibold text-editorial-brass tracking-wide mb-2">مساحة رعاية مؤسسية / إعلان</span>
                             <p class="font-serif text-lg text-editorial-primary mb-1">جاهزة للربط المستقبلي</p>
@@ -807,6 +811,7 @@
                                 مساحة مخصصة مسبقاً لدعم استقلالية «الديوان» عبر الرعايات البحثية أو Google AdSense دون الإخلال بجمالية القراءة.
                             </p>
                         </div>
+                        -->
                     </section>
                 </div>
             `;
@@ -1046,7 +1051,7 @@
         }
 
         /* =========================================================================
-           8. INTERACTION & NAVIGATION HANDLERS
+8. INTERACTION & NAVIGATION HANDLERS
            ========================================================================= */
         function navigateTo(view, articleId = null) {
             state.view = view;
@@ -1116,12 +1121,53 @@
             chevron.textContent = isHidden ? 'عرض ▼' : 'إخفاء ▲';
         }
 
-        function handleNewsletterSubmit(event) {
+        async function handleNewsletterSubmit(event) {
             event.preventDefault();
+            const form = event.target;
             const emailInput = document.getElementById('newsletter-email');
-            if (emailInput && emailInput.value) {
-                emailInput.value = '';
-                showToast('تم تسجيل بريدك بنجاح في نشرة الديوان الأسبوعية');
+            const submitBtn = document.getElementById('newsletter-submit-btn');
+            const statusEl = document.getElementById('newsletter-status');
+
+            if (!emailInput || !emailInput.value.trim()) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جارٍ التسجيل...';
+            if (statusEl) statusEl.classList.add('hidden');
+
+            try {
+                const formData = new FormData();
+                formData.append('email', emailInput.value.trim());
+                formData.append('_subject', 'مشترك جديد في نشرة الديوان الأسبوعية');
+
+                const res = await fetch(FORMSPREE_NEWSLETTER_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (res.ok) {
+                    form.reset();
+                    showToast('تم اشتراكك بنجاح في نشرة الديوان الأسبوعية');
+                    if (statusEl) {
+                        statusEl.textContent = '✅ تم تسجيل بريدك بنجاح في نشرة «الديوان» الأسبوعية.';
+                        statusEl.classList.remove('hidden');
+                    }
+                } else {
+                    showToast('حدث خطأ أثناء التسجيل، يرجى المحاولة مرة أخرى');
+                    if (statusEl) {
+                        statusEl.textContent = 'حدث خطأ أثناء التسجيل، يرجى التأكد من البريد والمحاولة مرة أخرى.';
+                        statusEl.classList.remove('hidden');
+                    }
+                }
+            } catch (err) {
+                showToast('تعذّر الاتصال، يرجى المحاولة لاحقاً');
+                if (statusEl) {
+                    statusEl.textContent = 'تعذّر الاتصال بالخادم، يرجى المحاولة لاحقاً.';
+                    statusEl.classList.remove('hidden');
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'اشترك مجاناً';
             }
         }
 
@@ -1175,7 +1221,7 @@
         }
 
         /* =========================================================================
-           9. HASH ROUTER & INITIALIZATION
+9. HASH ROUTER & INITIALIZATION
            ========================================================================= */
         function syncFromHash() {
             const hash = window.location.hash.replace('#', '');
